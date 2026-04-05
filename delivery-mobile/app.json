@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Delivery",
+    "slug": "delivery-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "delivery",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.delivery.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Delivery needs your location to navigate to stops.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Delivery needs your location during active deliveries.",
+        "NSCameraUsageDescription": "Delivery uses the camera to scan package barcodes and take delivery photos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.delivery.mobile",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Delivery to use your location."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Delivery to access your camera."
+        }
+      ]
+    ]
+  }
+}

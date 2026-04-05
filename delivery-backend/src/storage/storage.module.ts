@@ -1,0 +1,12 @@
+import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { StorageService } from './storage.service';
+import { PhotosController } from './photos.controller';
+
+@Module({
+  imports: [JwtModule.register({})],
+  controllers: [PhotosController],
+  providers: [StorageService],
+  exports: [StorageService],
+})
+export class StorageModule {}

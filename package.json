@@ -1,0 +1,21 @@
+{
+  "name": "delivery",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "delivery-shared",
+    "delivery-backend",
+    "delivery-mobile"
+  ],
+  "scripts": {
+    "backend": "cd delivery-backend && npm run start:debug",
+    "mobile": "cd delivery-mobile && npx expo start -c --tunnel",
+    "mobile:lan": "cd delivery-mobile && npx expo start -c --lan",
+    "shared:build": "npm run build --workspace=delivery-shared",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "react-native-svg": "^15.15.3"
+  }
+}

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+.expo/
+android/
+ios/
+uploads/
+
+# IDE/tool config
+.claude/
+.mcp.json
+
+# Binary documents
+*.docx

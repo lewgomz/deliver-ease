@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  fullName      String
+  phone         String?
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  jobs          Job[]
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+  @@index([isActive])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  token     String    @unique
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}
+
+model Job {
+  id                       String         @id @default(uuid())
+  status                   JobStatus      @default(AVAILABLE)
+  assignedTo               User?          @relation(fields: [assignedToId], references: [id])
+  assignedToId             String?
+  acceptedAt               DateTime?
+  startedAt                DateTime?
+  completedAt              DateTime?
+  expiresAt                DateTime
+  scheduledStart           DateTime
+  scheduledEnd             DateTime
+  pickupAddress            String
+  pickupLat                Float
+  pickupLng                Float
+  totalStops               Int
+  totalPackages            Int
+  estimatedDurationMinutes Int
+  payAmount                Int
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
+  stops                    DeliveryStop[]
+  packages                 Package[]
+
+  @@index([status])
+  @@index([assignedToId])
+  @@index([status, expiresAt])
+  @@index([assignedToId, status])
+  @@index([scheduledStart, scheduledEnd])
+}
+
+enum JobStatus {
+  AVAILABLE
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  EXPIRED
+  DROPPED
+}
+
+model DeliveryStop {
+  id            String     @id @default(uuid())
+  job           Job        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  jobId         String
+  stopOrder     Int
+  status        StopStatus @default(PENDING)
+  recipientName String
+  address       String
+  lat           Float
+  lng           Float
+  arrivedAt     DateTime?
+  completedAt   DateTime?
+  skippedAt     DateTime?
+  skipReason    String?
+  skipNote      String?
+  photoUrl      String?
+  notes         String?
+  packages      Package[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([jobId, stopOrder])
+  @@index([jobId])
+  @@index([jobId, status])
+}
+
+enum StopStatus {
+  PENDING
+  ARRIVED
+  COMPLETED
+  SKIPPED
+}
+
+model Package {
+  id          String        @id @default(uuid())
+  job         Job           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  jobId       String
+  stop        DeliveryStop  @relation(fields: [stopId], references: [id], onDelete: Cascade)
+  stopId      String
+  barcode     String        @unique
+  description String?
+  status      PackageStatus @default(PENDING)
+  scannedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([stopId])
+  @@index([jobId])
+  @@index([barcode])
+}
+
+enum PackageStatus {
+  PENDING
+  SCANNED
+  DELIVERED
+}
